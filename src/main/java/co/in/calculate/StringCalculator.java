@@ -1,0 +1,30 @@
+package co.in.calculate;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+
+public class StringCalculator {
+    private static final Logger LOG = LoggerFactory.getLogger(StringCalculator.class);
+
+    public static void main(String[] args) {
+        LOG.info("Please enter numbers to sum up:");
+        String inputData = String.valueOf(new BufferedReader(new InputStreamReader(System.in)));
+        int result = new StringCalculator().add(inputData);
+        LOG.info("Output total:{}", result);
+    }
+
+    public int add(String dataToUse) {
+        StringTokenizer tokenizedValues = new StringTokenizer(dataToUse, ",");
+        int sumOfAll = 0;
+        while (tokenizedValues.hasMoreElements()) {
+            sumOfAll += Integer.parseInt(tokenizedValues.nextToken());
+
+        }
+        return sumOfAll;
+    }
+}
